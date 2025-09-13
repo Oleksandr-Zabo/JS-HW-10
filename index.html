@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        .task-block {
+            width: 370px;
+            min-height: 120px;
+            border: 2px solid #ccc;
+            border-radius: 12px;
+            margin: 18px auto;
+            padding: 18px;
+            box-sizing: border-box;
+            background: #f9f9f9;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        button {
+            margin: 10px;
+            width: 150px;
+            height: 40px;
+            font-size: 16px;
+        }
+        input {
+            margin: 10px;
+            width: 300px;
+            height: 30px;
+            font-size: 16px;
+        }
+        ul {
+            list-style-type: disc;
+            padding-left: 20px;
+        }
+        img {
+            width: 200px;
+            height: auto;
+            margin: 10px;
+        }
+        .NumOfCounts {
+            margin: 10px;
+            font-size: 18px;
+            width: 200px;
+            height: 40px;
+        }
+    </style>
+    <title>Document</title>
+</head>
+<body>
+    <div class="task-block">
+        <button id ="changeColorBtn">Change Color</button>
+    </div>
+    <div class="task-block">
+        <input id="Input" type="text" placeholder="Enter text and press Enter">
+        <ul id="ListOfText"></ul>
+    </div>
+    <div class="task-block">
+        <img src="1.jpg" alt="picture" id="hoverImg">
+    </div>
+    <div class="task-block">
+        <button id="counterBtn">Counter</button>
+        <div class="NumOfCounts">Number of counts: 0</div>
+    </div>
+    <div class="task-block">
+        <!-- Форма для перевірки заповнення -->
+        <form id="checkForm" style="margin: 20px 0;">
+            <input type="text" id="formInput" placeholder="Введіть щось..." style="width: 200px;">
+            <button type="submit" id="formBtn">Перевірити</button>
+        </form>
+        <div id="formMsg" style="color: red; font-size: 16px; margin-top: 5px;"></div>
+    </div>
+
+    
+<script>
+    //1.1
+    const button = document.getElementById("changeColorBtn");
+    button.addEventListener("click", function() {
+        randomColor = Math.floor(Math.random()*16777215).toString(16);
+        document.body.style.backgroundColor = "#" + randomColor;
+    });
+    //1.2
+    const input = document.getElementById("Input");
+    const list = document.getElementById("ListOfText");
+    input.addEventListener("keydown", function(event) {
+        if (event.key === "Enter" && input.value.trim() !== "") {
+            const li = document.createElement("li");
+            li.textContent = input.value;
+            list.appendChild(li);
+            input.value = "";
+        }
+    });
+
+    //1.3
+    const hoverImg = document.getElementById("hoverImg");
+    const originalSrc = "1.jpg";
+    const hoverSrc = "2.jpg";
+    hoverImg.addEventListener("mouseenter", function() {
+        hoverImg.src = hoverSrc;
+    });
+    hoverImg.addEventListener("mouseleave", function() {
+        hoverImg.src = originalSrc;
+    });
+
+    //2.1
+    const counterBtn = document.getElementById("counterBtn");
+    const numOfCounts = document.querySelector(".NumOfCounts");
+    let count = 0;
+    counterBtn.addEventListener("click", function() {
+        count++;
+        numOfCounts.innerHTML = `Number of counts: ${count}`;
+    });
+    //3.1
+    const checkForm = document.getElementById("checkForm");
+    const formInput = document.getElementById("formInput");
+    const formMsg = document.getElementById("formMsg");
+    checkForm.addEventListener("submit", function(e) {
+        e.preventDefault();
+        if (formInput.value.trim() === "") {
+            formMsg.textContent = "Поле не заповнене!";
+            formInput.style.backgroundColor = "";
+        } else {
+            formMsg.textContent = "";
+            formInput.style.backgroundColor = "#7fff7f"; // зелений
+        }
+    });
+</script>
+</body>
+</html>
